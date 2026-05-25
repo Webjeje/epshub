@@ -1,0 +1,3 @@
+const CACHE='eps-hub-v1';const ASSETS=['./','./index.html','./css/styles.css','./js/app.js','./js/db.js','./js/router.js','./js/registry.js','./js/students.js','./js/backup.js','./js/qr.js','./js/utils.js','./js/modules/chrono.js','./js/modules/handball-scoreur.js','./js/modules/poules.js','./manifest.webmanifest'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).catch(()=>null)));
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(resp=>{const copy=resp.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));return resp;}).catch(()=>r)));});

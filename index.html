@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>EPS Hub — Webapps EPS</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>EPS Hub</h1>
+    <div id="topbarContext" class="context"></div>
+    <div class="topbar-actions">
+      <button data-nav="#/hub">Hub</button>
+      <button data-nav="#/students">Données</button>
+      <button data-nav="#/results">Résultats</button>
+      <button data-nav="#/backup">Sauvegarde</button>
+      <button data-nav="#/settings">Paramètres</button>
+    </div>
+  </header>
+
+  <main id="app"></main>
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <script src="assets/vendor/qrcode.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
