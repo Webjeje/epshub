@@ -1,0 +1,8 @@
+import * as db from './db.js';import {downloadJSON,readJSONFile,showToast} from './utils.js';
+export async function renderBackup(container,refresh){container.innerHTML=`<section class='card'><h2>Sauvegarde</h2><div class='actions'><button id='expAll'>Export global</button><button id='expRes'>Export résultats</button><button id='expSS'>Export classes+élèves</button><input type='file' id='imp' accept='application/json'><button id='reset' class='danger'>Réinitialiser</button></div></section>`;
+container.querySelector('#expAll').onclick=async()=>downloadJSON('epshub-backup.json',{app:'EPS Hub',version:'1.0.0',exportedAt:new Date().toISOString(),data:{classes:await db.getAll('classes'),students:await db.getAll('students'),results:await db.getAll('results'),sessions:await db.getAll('sessions'),settings:await db.getAll('settings')}});
+container.querySelector('#expRes').onclick=async()=>downloadJSON('epshub-results.json',await db.getAll('results'));
+container.querySelector('#expSS').onclick=async()=>downloadJSON('epshub-students.json',{classes:await db.getAll('classes'),students:await db.getAll('students')});
+container.querySelector('#imp').onchange=async(e)=>{const data=await readJSONFile(e.target.files[0]);const pack=data.data||data;if(!confirm(`Importer ${Object.keys(pack).join(', ')} ?`))return;for(const [k,v] of Object.entries(pack)){if(Array.isArray(v))for(const it of v)await db.put(k,it)}showToast('Import terminé');refresh();};
+container.querySelector('#reset').onclick=async()=>{if(confirm('Confirmer réinitialisation totale ?')){await db.clearAll();showToast('Base vidée');refresh();}};
+}

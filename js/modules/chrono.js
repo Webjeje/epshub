@@ -1,0 +1,7 @@
+import {formatTime,createId,showToast} from '../utils.js';
+export function render(container,ctx){let start=0,elapsed=0,iv=null,laps=[];container.innerHTML=`<section class='card'><h2>Chronomètre EPS</h2><div class='stat' id='time'>00:00.00</div><div class='actions'><button id='start'>Démarrer</button><button id='pause'>Pause</button><button id='lap'>Tour</button><button id='stop'>Stop</button><button id='save' class='success'>Sauvegarder</button></div><ul id='laps'></ul></section>`;
+const t=container.querySelector('#time'),lapEl=container.querySelector('#laps');const tick=()=>t.textContent=formatTime(elapsed+(Date.now()-start));
+container.querySelector('#start').onclick=()=>{if(iv)return;start=Date.now();iv=setInterval(tick,40)};container.querySelector('#pause').onclick=()=>{if(!iv)return;elapsed+=Date.now()-start;clearInterval(iv);iv=null;tick()};
+container.querySelector('#lap').onclick=()=>{const v=iv?elapsed+(Date.now()-start):elapsed;laps.push({index:laps.length+1,timeMs:v,formattedTime:formatTime(v)});lapEl.innerHTML=laps.map(l=>`<li>${l.index} - ${l.formattedTime}</li>`).join('')};
+container.querySelector('#stop').onclick=()=>{if(iv){elapsed+=Date.now()-start;clearInterval(iv);iv=null;}tick()};
+container.querySelector('#save').onclick=async()=>{const result=ctx.makeResult('chrono',{mode:'chrono',totalTimeMs:elapsed,formattedTime:formatTime(elapsed),laps});await ctx.saveResult(result);showToast('Résultat chrono sauvegardé');};}
